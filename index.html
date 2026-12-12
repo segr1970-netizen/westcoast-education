@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="WestCoast Education – moderna IT-utbildningar i klassrum, på distans och On-Demand."
+    />
+    <title>WestCoast Education | IT-utbildningar</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+    <script src="./data/courses.js" defer></script>
+    <script src="./js/storage.js" defer></script>
+    <script src="./js/dom.js" defer></script>
+    <script src="./js/index.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrapper">
+        <a class="brand" href="./index.html">WestCoast <span>Education</span></a>
+        <nav class="main-nav" aria-label="Huvudmeny">
+          <a class="active" href="./index.html">Start</a>
+          <a href="#popular-courses">Populära kurser</a>
+          <a href="#all-courses">Alla kurser</a>
+          <a href="./pages/admin.html">Administration</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-content">
+          <p class="eyebrow">40 års erfarenhet inom teknisk utbildning</p>
+          <h1>Framtidens IT-utbildningar i klassrum, på distans och On-Demand</h1>
+          <p>
+            Vi hjälper utvecklare och företag att växa med lärarledda kurser
+            samt flexibla förinspelade utbildningar och seminarier.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#popular-courses"
+              >Utforska populära kurser</a
+            >
+            <a class="btn btn-outline" href="#all-courses">Se hela utbudet</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="offerings container">
+        <h2 class="section-title">Vad vi erbjuder</h2>
+        <div class="offerings-grid">
+          <article class="info-box">
+            <h3>Klassrumsutbildning</h3>
+            <p>
+              Lärarledda kurser på plats norr om Göteborg med fokus på praktisk
+              systemutveckling och direkt dialog.
+            </p>
+          </article>
+          <article class="info-box">
+            <h3>Distansutbildning</h3>
+            <p>
+              Delta live via länk i realtid med samma lärare, övningar och
+              personliga handledning som i klassrummet.
+            </p>
+          </article>
+          <article class="info-box">
+            <h3>On-Demand & Prenumeration</h3>
+            <p>
+              Förinspelade kurser och webbinarier tillgängliga dygnet runt i
+              webbläsare och mobil – styckvis eller via prenumeration.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="popular-courses" class="courses-section container">
+        <div class="section-header">
+          <h2 class="section-title">Aktuella & populära kurser</h2>
+          <p>Våra mest efterfrågade utbildningar just nu</p>
+        </div>
+        <div id="popular-grid" class="courses-grid"></div>
+      </section>
+
+      <section id="all-courses" class="courses-section container">
+        <div class="section-header">
+          <h2 class="section-title">Samtliga kurser</h2>
+          <div class="filter-bar">
+            <label for="format-filter">Filtrera format:</label>
+            <select id="format-filter">
+              <option value="all">Alla format</option>
+              <option value="Klassrum">Klassrum</option>
+              <option value="Distans">Distans</option>
+            </select>
+          </div>
+        </div>
+        <div id="all-courses-grid" class="courses-grid"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>© 2026 WestCoast Education • Västkusten, Sverige</p>
+      </div>
+    </footer>
+  </body>
+</html>

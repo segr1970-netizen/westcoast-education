@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Boka kurs | WestCoast Education</title>
+    <link rel="stylesheet" href="../css/styles.css" />
+    <script src="../data/courses.js" defer></script>
+    <script src="../js/storage.js" defer></script>
+    <script src="../js/dom.js" defer></script>
+    <script src="../js/booking.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrapper">
+        <a class="brand" href="../index.html">WestCoast <span>Education</span></a>
+        <nav class="main-nav" aria-label="Huvudmeny">
+          <a href="../index.html">Start</a>
+          <a href="../index.html#popular-courses">Populära kurser</a>
+          <a href="../index.html#all-courses">Alla kurser</a>
+          <a href="./admin.html">Administration</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container page-content">
+      <a class="back-link" href="../index.html">← Tillbaka till kurser</a>
+
+      <section id="selected-course-summary" class="summary-banner"></section>
+
+      <div class="two-column-layout">
+        <!-- Steg A: Logga in eller skapa konto -->
+        <section class="panel" id="auth-panel">
+          <h2>1. Logga in eller skapa konto</h2>
+          <p class="panel-subtitle">
+            Du behöver ett konto för att kunna slutföra din kursbokning.
+          </p>
+
+          <div id="logged-in-box" class="hidden">
+            <p class="status-ok">
+              Inloggad som <strong id="active-user-name"></strong> (<span
+                id="active-user-email"
+              ></span
+              >)
+            </p>
+            <button id="logout-btn" class="btn btn-outline" type="button">
+              Logga ut
+            </button>
+          </div>
+
+          <form id="auth-form" class="form-stack">
+            <div class="form-group">
+              <label for="auth-mode">Åtgärd</label>
+              <select id="auth-mode">
+                <option value="register">Skapa nytt konto</option>
+                <option value="login">Logga in med befintligt konto</option>
+              </select>
+            </div>
+
+            <div class="form-group" id="auth-name-group">
+              <label for="auth-name">Fullständigt namn</label>
+              <input
+                type="text"
+                id="auth-name"
+                placeholder="T.ex. Erik Svensson"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="auth-email">E-postadress</label>
+              <input
+                type="email"
+                id="auth-email"
+                required
+                placeholder="namn@exempel.se"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="auth-password">Lösenord</label>
+              <input
+                type="password"
+                id="auth-password"
+                required
+                placeholder="Minst 4 tecken"
+              />
+            </div>
+
+            <button class="btn btn-primary" type="submit">Fortsätt</button>
+            <p id="auth-feedback" class="feedback-text"></p>
+          </form>
+        </section>
+
+        <!-- Steg B: Bokningsuppgifter -->
+        <section class="panel" id="booking-panel">
+          <h2>2. Bokningsuppgifter</h2>
+          <p id="booking-lock-note" class="panel-subtitle">
+            Logga in eller skapa ett konto till vänster för att aktivera
+            bokningsformuläret.
+          </p>
+
+          <form id="booking-form" class="form-stack">
+            <div class="form-group">
+              <label for="booking-format">Studieform</label>
+              <select id="booking-format" required>
+                <option value="Klassrum">Klassrum</option>
+                <option value="Distans">Distans</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="customer-name">Kundnamn</label>
+              <input type="text" id="customer-name" required />
+            </div>
+
+            <div class="form-group">
+              <label for="billing-address">Faktureringsadress</label>
+              <input
+                type="text"
+                id="billing-address"
+                required
+                placeholder="Gatuadress, postnummer och ort"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="customer-email">E-postadress</label>
+              <input type="email" id="customer-email" required />
+            </div>
+
+            <div class="form-group">
+              <label for="customer-mobile">Mobilnummer</label>
+              <input
+                type="tel"
+                id="customer-mobile"
+                required
+                placeholder="070-000 00 00"
+              />
+            </div>
+
+            <button
+              id="submit-booking-btn"
+              class="btn btn-primary"
+              type="submit"
+            >
+              Bekräfta bokning
+            </button>
+            <p id="booking-feedback" class="feedback-text"></p>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>© 2026 WestCoast Education • Västkusten, Sverige</p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Administration | WestCoast Education</title>
+    <link rel="stylesheet" href="../css/styles.css" />
+    <script src="../data/courses.js" defer></script>
+    <script src="../js/storage.js" defer></script>
+    <script src="../js/dom.js" defer></script>
+    <script src="../js/admin.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrapper">
+        <a class="brand" href="../index.html">WestCoast <span>Education</span></a>
+        <nav class="main-nav" aria-label="Huvudmeny">
+          <a href="../index.html">Start</a>
+          <a href="../index.html#popular-courses">Populära kurser</a>
+          <a href="../index.html#all-courses">Alla kurser</a>
+          <a class="active" href="./admin.html">Administration</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container page-content">
+      <div class="section-header">
+        <h1>Administrationsverktyg</h1>
+        <p>Lägg till nya kurser och se bokade kunder per kurs</p>
+      </div>
+
+      <div class="two-column-layout">
+        <!-- Formulär för att lägga till ny kurs -->
+        <section class="panel">
+          <h2>Lägg till ny kurs</h2>
+          <form id="add-course-form" class="form-stack">
+            <div class="form-group">
+              <label for="course-title">Kurstitel</label>
+              <input
+                type="text"
+                id="course-title"
+                required
+                placeholder="T.ex. Fullstack TypeScript"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="course-number">Kursnummer</label>
+              <input
+                type="text"
+                id="course-number"
+                required
+                placeholder="T.ex. WCE-401"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="course-days">Antal dagar</label>
+              <input
+                type="number"
+                id="course-days"
+                min="1"
+                max="60"
+                required
+                placeholder="5"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="course-price">Kostnad (SEK)</label>
+              <input
+                type="number"
+                id="course-price"
+                min="0"
+                step="100"
+                required
+                placeholder="13500"
+              />
+            </div>
+
+            <button class="btn btn-primary" type="submit">Spara kurs</button>
+            <p id="admin-feedback" class="feedback-text"></p>
+          </form>
+        </section>
+
+        <!-- Lista över bokade kunder per kurs -->
+        <section class="panel">
+          <h2>Bokade kunder per kurs</h2>
+          <div id="course-bookings-list" class="admin-courses-list"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>© 2026 WestCoast Education • Västkusten, Sverige</p>
+      </div>
+    </footer>
+  </body>
+</html>
