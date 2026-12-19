@@ -1,3 +1,15 @@
+const escapeHtml = (value) =>
+  String(value ?? '').replace(
+    /[&<>"']/g,
+    (ch) =>
+      ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch],
+  );
+
+const createOptionsHtml = (values) =>
+  values
+    .map((v) => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`)
+    .join('');
+
 const getQueryParam = (paramName) => {
   const params = new URLSearchParams(window.location.search);
   return params.get(paramName);
@@ -5,7 +17,7 @@ const getQueryParam = (paramName) => {
 
 const formatFormats = (formats) =>
   Array.isArray(formats) && formats.length > 0
-    ? formats.join(' / ')
+    ? formats.map(escapeHtml).join(' / ')
     : 'Klassrum / Distans';
 
 const formatPrice = (price) => `${Number(price).toLocaleString('sv-SE')} kr`;
@@ -20,19 +32,19 @@ const createCourseCard = (course, detailsHref) => {
 
   card.innerHTML = `
     <div class="course-card-image">
-      <img src="${course.imageUrl}" alt="${course.title}" />
+      <img src="${escapeHtml(course.imageUrl)}" alt="${escapeHtml(course.title)}" loading="lazy" />
       ${badge}
     </div>
     <div class="course-card-body">
-      <p class="course-meta">${course.courseNumber} • ${course.days} dagar</p>
-      <h3>${course.title}</h3>
-      <p class="course-desc">${course.description}</p>
+      <p class="course-meta">${escapeHtml(course.courseNumber)} • ${escapeHtml(course.days)} dagar</p>
+      <h3>${escapeHtml(course.title)}</h3>
+      <p class="course-desc">${escapeHtml(course.description)}</p>
       <ul class="course-specs">
         <li><strong>Format:</strong> ${formatFormats(course.formats)}</li>
-        <li><strong>Startdatum:</strong> ${course.startDate}</li>
+        <li><strong>Startdatum:</strong> ${escapeHtml(course.startDate)}</li>
         <li><strong>Pris:</strong> ${formatPrice(course.price)}</li>
       </ul>
-      <a class="btn btn-primary" href="${detailsHref}?courseId=${course.id}">
+      <a class="btn btn-primary" href="${detailsHref}?courseId=${encodeURIComponent(course.id)}">
         Visa kursdetaljer
       </a>
     </div>

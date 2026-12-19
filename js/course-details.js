@@ -10,27 +10,23 @@ const renderCourseDetails = (container, course) => {
     return;
   }
 
-  const formatOptions = course.formats
-    .map((format) => `<option value="${format}">${format}</option>`)
-    .join('');
-
   container.innerHTML = `
     <div class="details-image">
-      <img src="${course.imageUrl}" alt="${course.title}" />
+      <img src="${escapeHtml(course.imageUrl)}" alt="${escapeHtml(course.title)}" />
     </div>
     <div class="details-body">
-      <span class="course-meta">Kursnummer: ${course.courseNumber}</span>
-      <h1>${course.title}</h1>
-      <p class="details-description">${course.description}</p>
+      <span class="course-meta">Kursnummer: ${escapeHtml(course.courseNumber)}</span>
+      <h1>${escapeHtml(course.title)}</h1>
+      <p class="details-description">${escapeHtml(course.description)}</p>
 
       <div class="details-grid">
         <div class="detail-item">
           <strong>Kursnummer</strong>
-          <span>${course.courseNumber}</span>
+          <span>${escapeHtml(course.courseNumber)}</span>
         </div>
         <div class="detail-item">
           <strong>Antal dagar</strong>
-          <span>${course.days} dagar</span>
+          <span>${escapeHtml(course.days)} dagar</span>
         </div>
         <div class="detail-item">
           <strong>Tillgängliga format</strong>
@@ -38,7 +34,7 @@ const renderCourseDetails = (container, course) => {
         </div>
         <div class="detail-item">
           <strong>Planerat datum</strong>
-          <span>${course.startDate}</span>
+          <span>${escapeHtml(course.startDate)}</span>
         </div>
         <div class="detail-item">
           <strong>Kostnad</strong>
@@ -48,7 +44,7 @@ const renderCourseDetails = (container, course) => {
 
       <div class="booking-cta">
         <label for="booking-format">Välj studieform:</label>
-        <select id="booking-format">${formatOptions}</select>
+        <select id="booking-format">${createOptionsHtml(course.formats)}</select>
         <button id="go-to-booking" class="btn btn-primary" type="button">
           Boka kurs
         </button>
@@ -61,7 +57,7 @@ const renderCourseDetails = (container, course) => {
 
   bookBtn.addEventListener('click', () => {
     const chosenFormat = encodeURIComponent(formatSelect.value);
-    window.location.href = `./booking.html?courseId=${course.id}&format=${chosenFormat}`;
+    window.location.href = `./booking.html?courseId=${encodeURIComponent(course.id)}&format=${chosenFormat}`;
   });
 };
 

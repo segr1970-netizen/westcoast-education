@@ -7,11 +7,15 @@ const STORAGE_KEYS = {
 
 const readStorage = (key, fallbackValue) => {
   const raw = localStorage.getItem(key);
-  if (!raw) {
-    localStorage.setItem(key, JSON.stringify(fallbackValue));
-    return [...fallbackValue];
+  if (raw) {
+    try {
+      return JSON.parse(raw);
+    } catch (error) {
+      console.warn(`Skadad data i localStorage (${key}) – återställer.`, error);
+    }
   }
-  return JSON.parse(raw);
+  localStorage.setItem(key, JSON.stringify(fallbackValue));
+  return structuredClone(fallbackValue);
 };
 
 const writeStorage = (key, data) => {
@@ -27,6 +31,11 @@ const getCourseById = (id) => {
   return getCourses().find((course) => course.id === numericId) || null;
 };
 
+const courseNumberExists = (courseNumber) =>
+  getCourses().some(
+    (c) => c.courseNumber.toLowerCase() === String(courseNumber).trim().toLowerCase(),
+  );
+
 const addCourse = (courseData) => {
   const courses = getCourses();
   const nextId =
@@ -41,7 +50,8 @@ const addCourse = (courseData) => {
     startDate: courseData.startDate || '2027-05-03',
     formats: ['Klassrum', 'Distans'],
     category: 'Klassrum & Distans',
-    popular: true,
+    // Populär-flaggan styrs av admin-formuläret, inte hårdkodad
+    popular: Boolean(courseData.popular),
     imageUrl:
       'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800',
     description:
@@ -67,6 +77,14 @@ const addBooking = (bookingData) => {
   return newBooking;
 };
 
+const hasBooking = (courseId, format, email) =>
+  getBookings().some(
+    (b) =>
+      b.courseId === Number(courseId) &&
+      b.format === format &&
+      String(b.email).toLowerCase() === String(email).toLowerCase(),
+  );
+
 const getBookingsByCourseId = (courseId) => {
   const numericId = Number(courseId);
   return getBookings().filter((booking) => booking.courseId === numericId);
@@ -75,12 +93,21 @@ const getBookingsByCourseId = (courseId) => {
 const getUsers = () => readStorage(STORAGE_KEYS.users, []);
 
 const getCurrentUser = () => {
-  const raw = localStorage.getItem(STORAGE_KEYS.currentUser);
-  return raw ? JSON.parse(raw) : null;
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.currentUser);
+    return raw ? JSON.parse(raw) : null;
+  } catch (error) {
+    localStorage.removeItem(STORAGE_KEYS.currentUser);
+    return null;
+  }
 };
 
 const setCurrentUser = (user) => {
-  localStorage.setItem(STORAGE_KEYS.currentUser, JSON.stringify(user));
+  // Lagra aldrig lösenordet i sessionen
+  localStorage.setItem(
+    STORAGE_KEYS.currentUser,
+    JSON.stringify({ name: user.name, email: user.email }),
+  );
 };
 
 const logoutUser = () => {

@@ -82,12 +82,12 @@
                 type="password"
                 id="auth-password"
                 required
-                placeholder="Minst 4 tecken"
+                minlength="4" placeholder="Minst 4 tecken"
               />
             </div>
 
             <button class="btn btn-primary" type="submit">Fortsätt</button>
-            <p id="auth-feedback" class="feedback-text"></p>
+            <p id="auth-feedback" class="feedback-text" aria-live="polite"></p>
           </form>
         </section>
 
@@ -95,7 +95,7 @@
         <section class="panel" id="booking-panel">
           <h2>2. Bokningsuppgifter</h2>
           <p id="booking-lock-note" class="panel-subtitle">
-            Logga in eller skapa ett konto till vänster för att aktivera
+            Logga in eller skapa ett konto ovan för att aktivera
             bokningsformuläret.
           </p>
 
@@ -145,7 +145,7 @@
             >
               Bekräfta bokning
             </button>
-            <p id="booking-feedback" class="feedback-text"></p>
+            <p id="booking-feedback" class="feedback-text" aria-live="polite"></p>
           </form>
         </section>
       </div>

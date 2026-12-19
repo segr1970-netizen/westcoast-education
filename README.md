@@ -22,3 +22,9 @@ Responsiv webbapplikation byggd med HTML5, CSS3 och Vanilla JavaScript för West
 - `data/courses.js` – Grunddata i JavaScript-arrayer
 - `js/` – Uppdelad JavaScript-logik enligt DRY, KISS och Clean Code
 - `css/styles.css` – Responsiv styling (mobile-first)
+
+## Kända begränsningar (Proof of Concept)
+
+- Data lagras i `localStorage` – ingen server. Lösenord sparas i klartext och
+  administrationssidan saknar inloggning. **Får inte användas i produktion.**
+- All användarinmatning escapas (`escapeHtml`) innan den renderas.

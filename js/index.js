@@ -13,8 +13,8 @@ const initHomePage = () => {
     const selected = event.target.value;
     const filtered =
       selected === 'all'
-        ? getCourses()
-        : getCourses().filter((course) => course.formats.includes(selected));
+        ? courses
+        : courses.filter((course) => course.formats.includes(selected));
 
     renderCoursesGrid(allCoursesGrid, filtered, './pages/course-details.html');
   });
